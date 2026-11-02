@@ -1,0 +1,264 @@
+@import "tailwindcss";
+@import "@fontsource-variable/big-shoulders-display";
+@import "@fontsource-variable/instrument-sans/wght.css";
+
+/*
+  Weldaura design tokens
+  Palette comes from the shop floor: brushed steel and forge ink as the base,
+  and the colours steel turns as it is heat-tempered (straw, bronze, violet, blue) as the accent.
+*/
+@theme {
+  --color-paper: #edeff0;
+  --color-paper-2: #e1e5e7;
+  --color-ink: #0e1216;
+  --color-ink-2: #171d23;
+  --color-ink-3: #232b33;
+  --color-steel: #6f7a83;
+  --color-line: #c6cdd2;
+  --color-arc: #f8fbff;
+  --color-straw: #e6cb82;
+  --color-bronze: #cf8d4e;
+  --color-violet: #7c5ab8;
+  --color-temper: #3560d8;
+
+  --font-display: "Big Shoulders Display Variable", "Arial Narrow", sans-serif;
+  --font-body: "Instrument Sans Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-straw);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-temper);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-straw);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Type scale: signage-style display face, quiet body */
+  .display-xl {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(3.25rem, 10vw, 7.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.005em;
+  }
+  .display-lg {
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: clamp(2.5rem, 6vw, 4.75rem);
+    line-height: 0.95;
+  }
+  .display-md {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.625rem, 3vw, 2.375rem);
+    line-height: 1.02;
+  }
+  .display-sm {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.1;
+  }
+
+  /* Cut-corner plate: how a sheet of metal looks when the corner is sheared off */
+  .plate {
+    clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 0 100%);
+  }
+
+  /* The tempering gradient (straw, bronze, violet, blue) */
+  .temper-bg {
+    background-image: linear-gradient(
+      90deg,
+      var(--color-straw),
+      var(--color-bronze) 38%,
+      var(--color-violet) 70%,
+      var(--color-temper)
+    );
+  }
+  .temper-line {
+    height: 3px;
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.1, 1);
+    background-image: linear-gradient(
+      90deg,
+      var(--color-straw),
+      var(--color-bronze) 38%,
+      var(--color-violet) 70%,
+      var(--color-temper)
+    );
+  }
+  .temper-line.is-on {
+    transform: scaleX(1);
+  }
+  @media (scripting: none) {
+    .temper-line {
+      transform: none;
+    }
+  }
+
+  /* Buttons: square-edged, with a tempering bar that grows on hover */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 3.5rem;
+    padding-inline: 1.75rem;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    overflow: hidden;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .btn::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 4px;
+    width: 0;
+    background-image: linear-gradient(
+      90deg,
+      var(--color-straw),
+      var(--color-bronze) 38%,
+      var(--color-violet) 70%,
+      var(--color-temper)
+    );
+    transition: width 0.4s cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+  .btn:hover::after,
+  .btn:focus-visible::after {
+    width: 100%;
+  }
+  .btn-light {
+    background: var(--color-arc);
+    color: var(--color-ink);
+  }
+  .btn-dark {
+    background: var(--color-ink);
+    color: var(--color-arc);
+  }
+  .btn-line-dark {
+    box-shadow: inset 0 0 0 1.5px rgba(248, 251, 255, 0.45);
+    color: var(--color-arc);
+  }
+  .btn-line-dark:hover {
+    box-shadow: inset 0 0 0 1.5px var(--color-arc);
+  }
+  .btn-line {
+    box-shadow: inset 0 0 0 1.5px rgba(14, 18, 22, 0.35);
+    color: var(--color-ink);
+  }
+  .btn-line:hover {
+    box-shadow: inset 0 0 0 1.5px var(--color-ink);
+  }
+
+  /* Text link with a tempering underline */
+  .link-line {
+    background-image: linear-gradient(90deg, var(--color-straw), var(--color-bronze), var(--color-violet), var(--color-temper));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 2px;
+    padding-bottom: 3px;
+    transition: background-size 0.3s;
+  }
+  .link-line:hover {
+    background-size: 100% 100%;
+    color: var(--color-ink);
+  }
+
+  /* Hero headline: each line rises out of a mask, once, on load */
+  .rise {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  .rise > span {
+    display: inline-block;
+    animation: rise 0.95s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+
+  .fade-in {
+    animation: fade-in 0.45s ease both;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 50s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .temper-line {
+    transform: none;
+  }
+}
