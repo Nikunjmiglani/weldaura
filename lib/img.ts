@@ -1,7 +1,15 @@
-// All site images resolve through here.
-// Default: the original WordPress uploads on weldaura.com.
-// After `npm run images`, set NEXT_PUBLIC_IMG_BASE=/images to self-host them.
-export const IMG_BASE =
-  process.env.NEXT_PUBLIC_IMG_BASE ?? "https://weldaura.com/wp-content/uploads/2025/11";
 
-export const img = (file: string) => `${IMG_BASE}/${file}`;
+/**
+ * All website images are served locally from /public/images.
+ *
+ * Next.js maps:
+ * public/images/example.jpg -> /images/example.jpg
+ *
+ * No dependency on the old WordPress website.
+ */
+
+export const IMG_BASE = "/images";
+
+export const img = (file: string): string => {
+  return `${IMG_BASE}/${file}`;
+};

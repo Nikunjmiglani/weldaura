@@ -16,7 +16,14 @@ export const metadata: Metadata = {
   description:
     "Weldaura designs and fabricates premium metal gates, railings, staircases, partitions, gazebos and pergolas in Delhi NCR. 15 years of craftsmanship, turnkey delivery, on-time projects.",
   alternates: { canonical: "/" },
-  icons: { icon: img("cropped-weldaura_site-icon-270x270.webp") },
+  icons: {
+  icon: [
+    {
+      url: img("weldaura.jpeg"),
+      type: "image/jpeg",
+    },
+  ],
+},
   openGraph: {
     type: "website",
     siteName: "Weldaura",

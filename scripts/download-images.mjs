@@ -1,10 +1,10 @@
-// Downloads every image the site uses from the old WordPress site into /public/images.
-// Run once from a machine with normal internet access:  npm run images
-// Then set NEXT_PUBLIC_IMG_BASE=/images so the new site is fully self-hosted.
+
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const BASE = "https://weldaura.com/wp-content/uploads/2025/11";
+const BASE =
+  "https://weldaura.com/wp-content/uploads/2025/11";
+
 const FILES = [
   "logo-weldaura.png",
   "cropped-weldaura_site-icon-270x270.webp",
@@ -28,17 +28,85 @@ const FILES = [
 const outDir = path.join(process.cwd(), "public", "images");
 await mkdir(outDir, { recursive: true });
 
-let failed = 0;
+let failed = [];
+
 for (const file of FILES) {
+  const original = `${BASE}/${file}`;
+
   try {
-    const res = await fetch(`${BASE}/${file}`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    await writeFile(path.join(outDir, file), Buffer.from(await res.arrayBuffer()));
-    console.log("saved", file);
-  } catch (err) {
-    failed += 1;
-    console.error("FAILED", file, String(err));
+    console.log(`Searching archive: ${file}`);
+
+    const api = new URL(
+      "https://web.archive.org/cdx/search/cdx"
+    );
+
+    api.searchParams.set("url", original);
+    api.searchParams.set("output", "json");
+    api.searchParams.set("fl", "timestamp,original");
+    api.searchParams.set("filter", "statuscode:200");
+    api.searchParams.set("collapse", "digest");
+
+    const response = await fetch(api, {
+      signal: AbortSignal.timeout(30000),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Archive API HTTP ${response.status}`);
+    }
+
+    const rows = await response.json();
+
+    if (!Array.isArray(rows) || rows.length < 2) {
+      throw new Error("No archived capture found");
+    }
+
+    // Select the most recent available capture.
+    const captures = rows.slice(1).sort((a, b) =>
+      b[0].localeCompare(a[0])
+    );
+
+    let downloaded = false;
+
+    for (const [timestamp, archivedUrl] of captures) {
+      const archiveUrl =
+        `https://web.archive.org/web/${timestamp}id_/${archivedUrl}`;
+
+      const imageResponse = await fetch(archiveUrl, {
+        signal: AbortSignal.timeout(30000),
+      });
+
+      if (!imageResponse.ok) continue;
+
+      const buffer = Buffer.from(
+        await imageResponse.arrayBuffer()
+      );
+
+      if (buffer.length < 100) continue;
+
+      await writeFile(
+        path.join(outDir, file),
+        buffer
+      );
+
+      console.log(`RECOVERED ${file} (${timestamp})`);
+      downloaded = true;
+      break;
+    }
+
+    if (!downloaded) {
+      throw new Error("All archived captures failed");
+    }
+  } catch (error) {
+    failed.push(file);
+    console.error(`FAILED ${file}:`, error.message);
   }
+
+  // Avoid hammering the archive service.
+  await new Promise(resolve => setTimeout(resolve, 1000));
 }
-console.log(failed ? `${failed} file(s) failed` : "All images saved to public/images");
-process.exit(failed ? 1 : 0);
+
+console.log("\nRecovery complete.");
+console.log(`Recovered: ${FILES.length - failed.length}/${FILES.length}`);
+console.log("Failed:", failed);
+
+process.exit(failed.length ? 1 : 0);

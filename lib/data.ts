@@ -47,13 +47,20 @@ export const NAV = [
 /* Images                                                              */
 /* ------------------------------------------------------------------ */
 
+
+
 export const IMAGES = {
-  logo: img("logo-weldaura.png"),
-  heroGate: img("designer-metal-gate-manufacturar.webp"),
-  practiceSustain: img("best-metal-manufacturar-delhi-weldaura.webp"),
-  practiceOnTime: img("famous-metal-manufacturar-delhi-weldaura.webp"),
-  practiceLatest: img("top-metal-manufacturar-delhi-weldaura.webp"),
+  logo: img("weldaura.png"),
+
+  heroGate: img("latest-aluminium-profile-gates.jpg"),
+
+  practiceSustain: img("best-metal-manufacturar-delhi-weldaura.jpg"),
+
+  practiceOnTime: img("famous-metal-manufacturar-delhi-weldaura.jpg"),
+
+  practiceLatest: img("latest-aluminium-profile-gates.jpg"),
 };
+
 
 /* ------------------------------------------------------------------ */
 /* Products (kept at /property/[slug] to preserve existing URLs)       */
@@ -79,6 +86,7 @@ export type Product = {
   specs: string[];
 };
 
+
 export const PRODUCTS: Product[] = [
   {
     slug: "metal-wall-partition-wings",
@@ -86,10 +94,14 @@ export const PRODUCTS: Product[] = [
     type: "Metal wall Partition",
     material: "stainless-steel",
     image: img("3d-metal-designer-wall-partitions.jpg"),
-    alt: "latest metal wall partition designs",
+    alt: "Designer metal wall partition",
     summary:
       "A stainless steel wall partition crafted with precision and a premium finish, made to divide and define modern interiors.",
-    specs: ["Stainless steel construction", "Premium finishes", "Made to fit your space"],
+    specs: [
+      "Stainless steel construction",
+      "Premium finishes",
+      "Made to fit your space",
+    ],
   },
   {
     slug: "modern-gazebo-for-terrace",
@@ -97,7 +109,7 @@ export const PRODUCTS: Product[] = [
     type: "Gazebo- Pargola",
     material: "wpc-material",
     image: img("letast-pargola-design.jpg"),
-    alt: "Designer Gazebo Manufacturer in Delhi ncr",
+    alt: "Designer terrace gazebo and pergola",
     summary:
       "A weather-resistant gazebo for terraces and rooftops, built on a premium metal frame and finished in WPC material.",
     specs: [
@@ -111,22 +123,31 @@ export const PRODUCTS: Product[] = [
     title: "Stainless Steel Inlay Main Gate – SSIN01",
     type: "SS main Gate",
     material: "main-gate",
-    image: img("modern-main-gate-design.jpg"),
-    alt: "Designer Metal Gates Manufacturer in Delhi up",
+    image: img("latest-aluminium-profile-gates.jpg"),
+    alt: "Modern black designer metal main gate",
     summary:
       "A stainless steel main gate with brass inlay work and a matt black coating, made to give a villa a strong first impression.",
-    specs: ["Stainless steel frame", "Italian Matt Black coating", "Brass inlay work"],
+    specs: [
+      "Stainless steel frame",
+      "Italian Matt Black coating",
+      "Brass inlay work",
+    ],
   },
   {
     slug: "designer-mild-steel-staircase",
     title: "Designer Mild Steel Staircase",
     type: "Mild Steel Staircase",
     material: "mild-steel",
-    image: img("ms-designer-staircase.jpg"),
-    alt: "Designer Metal Gates Manufacturer in Delhi mp",
+    // Temporary image until the original staircase image is recovered.
+    image: img("famous-metal-manufacturar-delhi-weldaura.jpg"),
+    alt: "Metal fabrication workshop",
     summary:
       "A designer staircase with a strong mild steel structure, wooden steps and lighting that responds to movement.",
-    specs: ["Crafted with mild steel", "Wooden steps with LED lights", "Sensor control lighting"],
+    specs: [
+      "Crafted with mild steel",
+      "Wooden steps with LED lights",
+      "Sensor control lighting",
+    ],
   },
   {
     slug: "aluminium-profile-gate-br01",
@@ -134,7 +155,7 @@ export const PRODUCTS: Product[] = [
     type: "Aluminium profile gate",
     material: "main-gate",
     image: img("latest-aluminium-profile-gates.jpg"),
-    alt: "aluminium profile gates",
+    alt: "Modern aluminium profile gate",
     summary:
       "A modern aluminium profile gate with a rust-free finish, built on a stainless steel frame for stylish homes and commercial spaces.",
     specs: [
@@ -144,6 +165,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
 ];
+
 
 export const getProduct = (slug: string) => PRODUCTS.find((p) => p.slug === slug);
 export const getMaterial = (slug: string) => MATERIALS.find((m) => m.slug === slug);
@@ -205,12 +227,15 @@ export const TESTIMONIALS = [
 ];
 
 export const BRANDS = [
-  { name: "Jindal Steel", file: "1.png" },
-  { name: "Hettich", file: "2.png" },
-  { name: "Häfele", file: "3.png" },
-  { name: "APL Apollo Pipes", file: "4.png" },
-  { name: "MRF Metal Coat", file: "5.png" },
-].map((b) => ({ ...b, src: img(b.file) }));
+  { name: "Jindal Steel", file: "1.jpeg" },
+  { name: "Hettich", file: "2.jpeg" },
+  { name: "Häfele", file: "3.jpeg" },
+  { name: "APL Apollo Pipes", file: "4.jpeg" },
+  { name: "MRF Metal Coat", file: "5.jpeg" },
+].map((b) => ({
+  ...b,
+  src: img(b.file),
+}));
 
 export const HOME_FAQS = [
   {
@@ -309,29 +334,32 @@ export const SERVICES = [
   },
 ];
 
+
 export const SERVICE_FEATURES = [
   {
     kicker: "Aluminium Profile Gates",
     title: "Aluminium Profile Gates — Modern, Sleek & Durable",
     text: "Weldaura’s aluminium profile gates offer modern design, rust-free durability, and premium finishes — perfect for stylish homes and commercial spaces.",
     image: img("latest-aluminium-profile-gates.jpg"),
-    alt: "aluminium profile gates",
+    alt: "Aluminium profile gates",
   },
   {
     kicker: "Metal Stair case",
     title: "Elegant & Durable Designer Metal Staircases",
     text: "Weldaura designs premium metal staircases with modern aesthetics, strong structure, precise detailing, and durable finishes for elegant interiors and exteriors.",
-    image: img("ms-designer-staircase.jpg"),
-    alt: "Designer Metal Gates Manufacturer in Delhi mp",
+    // Temporary workshop image; replace with actual staircase photograph.
+    image: img("famous-metal-manufacturar-delhi-weldaura.jpg"),
+    alt: "Metal fabrication workshop",
   },
   {
     kicker: "Gazebo - Pargola",
     title: "Stylish Outdoor Gazebo & Pergola Designs",
     text: "Weldaura creates elegant, weather-resistant gazebos and pergolas with premium metal frames, perfect for luxury rooftops, terraces, and gardens.",
     image: img("letast-pargola-design.jpg"),
-    alt: "Designer Gazebo Manufacturer in Delhi ncr",
+    alt: "Designer Gazebo Manufacturer in Delhi NCR",
   },
 ];
+
 
 export const SERVICE_FAQS = [
   {
@@ -380,15 +408,36 @@ export const SOLUTIONS = [
 
 export type Work = { src: string; alt: string; title: string; category: "Gates" | "Staircases" | "Pergolas" | "Partitions" };
 
+
+
 export const WORKS: Work[] = [
-  { src: img("designer-metal-gate-manufacturar.webp"), alt: "latest metal gates", title: "Designer metal gate", category: "Gates" },
-  { src: img("3d-metal-designer-wall-partitions.jpg"), alt: "Designer Metal Gates Manufacturer in Delhi", title: "Metal wall partition", category: "Partitions" },
-  { src: img("letast-pargola-design.jpg"), alt: "Designer Gazebo Manufacturer in Delhi ncr", title: "Terrace gazebo", category: "Pergolas" },
-  { src: img("ms-designer-staircase.jpg"), alt: "Designer Metal Gates Manufacturer in Delhi mp", title: "Mild steel staircase", category: "Staircases" },
-  { src: img("modern-main-gate-design.jpg"), alt: "Designer Metal Gates Manufacturer in Delhi up", title: "Stainless steel inlay main gate", category: "Gates" },
-  { src: img("designer-steel-staircase.webp"), alt: "metal staircase latest", title: "Designer steel staircase", category: "Staircases" },
-  { src: img("latest-aluminium-profile-gates.jpg"), alt: "aluminium profile gates", title: "Aluminium profile gate", category: "Gates" },
+  {
+    src: img("latest-aluminium-profile-gates.jpg"),
+    alt: "Modern designer metal gate",
+    title: "Designer metal gate",
+    category: "Gates",
+  },
+  {
+    src: img("3d-metal-designer-wall-partitions.jpg"),
+    alt: "Designer metal wall partition",
+    title: "Metal wall partition",
+    category: "Partitions",
+  },
+  {
+    src: img("letast-pargola-design.jpg"),
+    alt: "Modern terrace gazebo",
+    title: "Terrace gazebo",
+    category: "Pergolas",
+  },
+  {
+    src: img("latest-aluminium-profile-gates.jpg"),
+    alt: "Modern black metal main gate",
+    title: "Modern main gate",
+    category: "Gates",
+  },
 ];
+
+
 
 /* ------------------------------------------------------------------ */
 /* Contact form options                                                */
